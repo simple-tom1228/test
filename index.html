@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>運動強度推定アプリ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>運動強度推定アプリ</h1>
+        <p class="description">カルボーネン法を使用して運動強度を計算します</p>
+
+        <div class="form-container">
+            <div class="form-group">
+                <label for="age">年齢（歳）</label>
+                <input type="number" id="age" min="1" max="120" placeholder="例: 30">
+            </div>
+
+            <div class="form-group">
+                <label for="restingHR">安静時心拍数（bpm）</label>
+                <input type="number" id="restingHR" min="30" max="200" placeholder="例: 60">
+            </div>
+
+            <div class="form-group">
+                <label for="exerciseHR">運動時心拍数（bpm）</label>
+                <input type="number" id="exerciseHR" min="30" max="220" placeholder="例: 140">
+            </div>
+
+            <button id="calculateBtn" onclick="calculateIntensity()">運動強度を計算</button>
+        </div>
+
+        <div id="result" class="result hidden">
+            <h2>計算結果</h2>
+            <div class="result-item">
+                <span class="label">最大心拍数:</span>
+                <span id="maxHR" class="value"></span>
+            </div>
+            <div class="result-item">
+                <span class="label">予備心拍数:</span>
+                <span id="reserveHR" class="value"></span>
+            </div>
+            <div class="result-item highlight">
+                <span class="label">運動強度:</span>
+                <span id="intensity" class="value"></span>
+            </div>
+            <div class="intensity-level">
+                <span id="intensityLevel"></span>
+            </div>
+            <div class="explanation">
+                <h3>運動強度の目安</h3>
+                <ul>
+                    <li><strong>40-50%:</strong> 軽い運動（ウォーキング、軽いストレッチ）</li>
+                    <li><strong>50-60%:</strong> 脂肪燃焼ゾーン</li>
+                    <li><strong>60-70%:</strong> 有酸素運動ゾーン</li>
+                    <li><strong>70-80%:</strong> 無酸素運動ゾーン</li>
+                    <li><strong>80-90%:</strong> 高強度トレーニング</li>
+                    <li><strong>90-100%:</strong> 最大努力（短時間のみ）</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="error" class="error hidden"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
